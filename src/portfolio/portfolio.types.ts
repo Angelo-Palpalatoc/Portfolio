@@ -4,6 +4,9 @@ export type SectionId =
   | 'skills'
   | 'experience'
   | 'contact'
+  | 'findmeworker'
+  | 'digilog'
+  | 'docrename'
   | 'lighthouse'
   | 'autorename'
   | 'portfolio';
@@ -40,7 +43,10 @@ export type ExperienceEntry = {
 };
 
 export type FeaturedProject = {
-  id: Extract<SectionId, 'lighthouse' | 'autorename' | 'portfolio'>;
+  id: Extract<
+    SectionId,
+    'findmeworker' | 'digilog' | 'docrename' | 'lighthouse' | 'autorename' | 'portfolio'
+  >;
   file: string;
   name: string;
   tag: string;

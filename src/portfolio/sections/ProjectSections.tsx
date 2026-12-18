@@ -1,4 +1,16 @@
 import {
+  digiLogArchitecture,
+  digiLogMetrics,
+  digiLogStack,
+  digiLogTradeoffs,
+  docRenameArchitecture,
+  docRenameMetrics,
+  docRenameStack,
+  docRenameTradeoffs,
+  findMeWorkerArchitecture,
+  findMeWorkerMetrics,
+  findMeWorkerStack,
+  findMeWorkerTradeoffs,
   lighthouseArchitecture,
   lighthouseMetrics,
   lighthouseStack,
@@ -23,6 +35,161 @@ import {
   TechChips,
   TradeoffCards,
 } from './SectionPieces';
+
+export function FindMeWorkerProject({ onOpen }: { onOpen?: (id: SectionId) => void }) {
+  return (
+    <div className="max-w-[940px]">
+      <ProjectHeading
+        file="findmeworker.ino"
+        name="FindMeWorker"
+        category="LIVE PRODUCTION"
+        description="Hyper-local skilled trades visual portfolio and map directory — helping homeowners and contractors discover nearby welders, carpenters, electricians, plumbers, and masons by real work photos and availability."
+      />
+      <MetricStrip items={findMeWorkerMetrics} label="PRODUCTION ARCHITECTURE" />
+      <PairCards
+        items={[
+          {
+            title: 'PROBLEM',
+            text: 'Local tradespeople rely on scattered Facebook comments and word-of-mouth with no structured way to showcase verified work photos or service coverage, while homeowners struggle to find available nearby workers.',
+          },
+          {
+            title: 'SOLUTION',
+            text: 'A fast, mobile-first visual directory and Leaflet map powered by Next.js 15, Supabase, and PostGIS — with single-RTT spatial search, privacy-preserving location offsets, and direct Messenger/phone contact.',
+          },
+        ]}
+      />
+      <Architecture nodes={findMeWorkerArchitecture} />
+      <TradeoffCards items={findMeWorkerTradeoffs} />
+      <div className="mb-7 border border-arduino-border bg-arduino-panel p-6">
+        <Eyebrow>LIVE DEPLOYMENT</Eyebrow>
+        <p className="mb-[18px] max-w-[760px] text-pretty text-[15.5px] leading-[1.7]">
+          Deployed in production on Vercel + Supabase (Singapore region) with least-privilege
+          PostgreSQL RLS, server-side Sharp WebP thumbnail generation, and automated Vitest + CI
+          checks. Source repository is private.
+        </p>
+        <a
+          href={portfolioLinks.findMeWorkerLive}
+          target="_blank"
+          rel="noreferrer"
+          className="ide-primary-button !px-5"
+        >
+          [ VISIT FINDMEWORKER.COM ↗ ]
+        </a>
+      </div>
+      <TechChips items={findMeWorkerStack} />
+      <ProjectPager next={{ id: 'digilog', name: 'DigiLog' }} onOpen={onOpen} />
+    </div>
+  );
+}
+
+export function DigiLogProject({ onOpen }: { onOpen?: (id: SectionId) => void }) {
+  return (
+    <div className="max-w-[940px]">
+      <ProjectHeading
+        file="digilog.ino"
+        name="DigiLog"
+        category="OFFLINE-FIRST PWA"
+        description="Fast, privacy-first digital warehouse gate logbook PWA built for guardhouses and delivery rider hubs — running 100% offline with local PH ID OCR, rider photo proof, and sanitized daily Excel exports."
+      />
+      <MetricStrip items={digiLogMetrics} label="PRIVACY & OFFLINE SCOPE" />
+      <PairCards
+        items={[
+          {
+            title: 'GATE WORKFLOW',
+            text: 'Guards scan PH Driver’s Licenses (LTO), PhilSys National IDs, UMID, or Passports via rear camera to autofill names, capture front-camera rider proof, auto-suggest returning riders, and prevent accidental double-tap entries.',
+          },
+          {
+            title: 'PH DPA (RA 10173) BY DESIGN',
+            text: 'ID photos are processed strictly in RAM and never saved; rider verification photos are resized, EXIF/GPS-stripped via Canvas, and auto-purged on a configurable 3–30 day schedule with QuotaExceeded resilience.',
+          },
+        ]}
+      />
+      <Architecture nodes={digiLogArchitecture} />
+      <TradeoffCards items={digiLogTradeoffs} />
+      <div className="mb-7 border border-arduino-border bg-arduino-panel p-6">
+        <Eyebrow>LIVE PWA</Eyebrow>
+        <p className="mb-[18px] max-w-[760px] text-pretty text-[15.5px] leading-[1.7]">
+          Installable Next.js 15 PWA with PIN-protected Supervisor Mode, in-app spreadsheet preview,
+          and formula-injection-safe `.xlsx` export &amp; roster import. Source repository is
+          private.
+        </p>
+        <a
+          href={portfolioLinks.digiLogLive}
+          target="_blank"
+          rel="noreferrer"
+          className="ide-primary-button !px-5"
+        >
+          [ OPEN DIGILOG PWA ↗ ]
+        </a>
+      </div>
+      <TechChips items={digiLogStack} />
+      <ProjectPager
+        prev={{ id: 'findmeworker', name: 'FindMeWorker' }}
+        next={{ id: 'docrename', name: 'DocRename AI' }}
+        onOpen={onOpen}
+      />
+    </div>
+  );
+}
+
+export function DocRenameProject({ onOpen }: { onOpen?: (id: SectionId) => void }) {
+  return (
+    <div className="max-w-[940px]">
+      <ProjectHeading
+        file="doc_rename_ai.ino"
+        name="DocRename AI"
+        category="PERSONAL PROJECT · OPEN SOURCE"
+        description="Hybrid Next.js (TypeScript) + FastAPI (Python) document OCR and intelligent auto-renaming workspace demonstrating a deterministic-first, structured LLM-fallback extraction pipeline."
+      />
+      <MetricStrip items={docRenameMetrics} label="PIPELINE HIGHLIGHTS" />
+      <PairCards
+        items={[
+          {
+            title: 'DETERMINISTIC-FIRST EXTRACTION',
+            text: 'Hashes uploads with SHA-256 to catch duplicates immediately, extracts digital/scanned text locally with PyMuPDF + RapidOCR (ONNX), and matches company registries via bounded Optimal String Alignment rules.',
+          },
+          {
+            title: 'STRUCTURED LLM FALLBACK',
+            text: 'Only ambiguous or low-confidence documents trigger optional Gemini, OpenAI, or local Ollama fallback via typed httpx + Pydantic v2 validation — exporting original unmodified file bytes in a sanitized ZIP archive.',
+          },
+        ]}
+      />
+      <Architecture nodes={docRenameArchitecture} />
+      <TradeoffCards items={docRenameTradeoffs} />
+      <div className="mb-7 border border-arduino-border bg-arduino-panel p-6">
+        <Eyebrow>LIVE WORKSPACE &amp; SOURCE</Eyebrow>
+        <p className="mb-[18px] max-w-[760px] text-pretty text-[15.5px] leading-[1.7]">
+          Try the live web workspace or inspect the full Next.js + FastAPI codebase, PyTest test
+          suite, and evaluation benchmark script on GitHub.
+        </p>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={portfolioLinks.docRenameLive}
+            target="_blank"
+            rel="noreferrer"
+            className="ide-primary-button !px-5"
+          >
+            [ TRY DOCRENAME AI ↗ ]
+          </a>
+          <a
+            href={portfolioLinks.docRenameRepo}
+            target="_blank"
+            rel="noreferrer"
+            className="ide-secondary-button !px-5"
+          >
+            [ VIEW ON GITHUB ↗ ]
+          </a>
+        </div>
+      </div>
+      <TechChips items={docRenameStack} />
+      <ProjectPager
+        prev={{ id: 'digilog', name: 'DigiLog' }}
+        next={{ id: 'lighthouse', name: 'Lighthouse' }}
+        onOpen={onOpen}
+      />
+    </div>
+  );
+}
 
 export function LighthouseProject({ onOpen }: { onOpen?: (id: SectionId) => void }) {
   return (
@@ -109,7 +276,11 @@ export function LighthouseProject({ onOpen }: { onOpen?: (id: SectionId) => void
         overview only; proprietary rules and internal datasets are intentionally omitted.
       </div>
       <TechChips items={lighthouseStack} />
-      <ProjectPager next={{ id: 'autorename', name: 'Sec Renamer' }} onOpen={onOpen} />
+      <ProjectPager
+        prev={{ id: 'docrename', name: 'DocRename AI' }}
+        next={{ id: 'autorename', name: 'Sec Renamer' }}
+        onOpen={onOpen}
+      />
     </>
   );
 }

@@ -4,7 +4,14 @@ import { AboutSection } from './AboutSection';
 import { SkillsSection } from './SkillsSection';
 import { ExperienceSection } from './ExperienceSection';
 import { ContactSection } from './ContactSection';
-import { LighthouseProject, RoomPortfolioProject, SecRenameProject } from './ProjectSections';
+import {
+  DigiLogProject,
+  DocRenameProject,
+  FindMeWorkerProject,
+  LighthouseProject,
+  RoomPortfolioProject,
+  SecRenameProject,
+} from './ProjectSections';
 
 export function PortfolioSection({
   id,
@@ -17,7 +24,7 @@ export function PortfolioSection({
 }) {
   switch (id) {
     case 'main':
-      return <MainSection onExplore={() => onOpen('lighthouse')} onOpen={onOpen} />;
+      return <MainSection onExplore={() => onOpen('findmeworker')} onOpen={onOpen} />;
     case 'about':
       return <AboutSection />;
     case 'skills':
@@ -26,6 +33,12 @@ export function PortfolioSection({
       return <ExperienceSection />;
     case 'contact':
       return <ContactSection />;
+    case 'findmeworker':
+      return <FindMeWorkerProject onOpen={onOpen} />;
+    case 'digilog':
+      return <DigiLogProject onOpen={onOpen} />;
+    case 'docrename':
+      return <DocRenameProject onOpen={onOpen} />;
     case 'lighthouse':
       return <LighthouseProject onOpen={onOpen} />;
     case 'autorename':

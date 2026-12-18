@@ -72,8 +72,15 @@ describe('portfolio state', () => {
   });
 
   it('has a typed Info panel entry for every navigable file', () => {
-    expect(fileEntries).toHaveLength(8);
+    expect(fileEntries).toHaveLength(11);
     expect(fileEntries.every((file) => sectionInfo[file.id].section === file.path)).toBe(true);
+    expect(fileEntries.find((file) => file.id === 'findmeworker')?.path).toBe(
+      'projects/findmeworker.ino',
+    );
+    expect(fileEntries.find((file) => file.id === 'digilog')?.path).toBe('projects/digilog.ino');
+    expect(fileEntries.find((file) => file.id === 'docrename')?.path).toBe(
+      'projects/doc_rename_ai.ino',
+    );
     expect(fileEntries.find((file) => file.id === 'autorename')?.path).toBe(
       'projects/sec_renamer.ino',
     );
@@ -83,6 +90,9 @@ describe('portfolio state', () => {
     const validIds = new Set(fileEntries.map((file) => file.id));
     expect(featuredProjects.every((project) => validIds.has(project.id))).toBe(true);
     expect(portfolioLinks.cv).toBe('/Angelo-Palpalatoc-CV.pdf');
+    expect(portfolioLinks.linkedin).toBe('https://www.linkedin.com/in/angelo-palpalatoc/');
+    expect(portfolioLinks.findMeWorkerLive).toBe('https://findmeworker.com');
+    expect(portfolioLinks.digiLogLive).toBe('https://digi-log-ph.vercel.app');
     expect(portfolioLinks.gmailCompose).toContain('to=palpalatocangelo%40gmail.com');
     expect(sectionInfo.lighthouse.meta).toContainEqual(['links', 'Private (NDA)']);
   });

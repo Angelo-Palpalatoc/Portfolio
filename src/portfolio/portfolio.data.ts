@@ -15,10 +15,15 @@ export const portfolioLinks = {
   email: 'mailto:palpalatocangelo@gmail.com',
   gmailCompose: 'https://mail.google.com/mail/?view=cm&fs=1&to=palpalatocangelo%40gmail.com',
   github: 'https://github.com/Angelo-Palpalatoc',
-  linkedin: 'https://www.linkedin.com/in/angelo-palpalatoc-66baa8329/',
+  linkedin: 'https://www.linkedin.com/in/angelo-palpalatoc/',
   cv: '/Angelo-Palpalatoc-CV.pdf',
   portfolioRepo: 'https://github.com/Angelo-Palpalatoc/Portfolio',
-  secRenamerRepo: 'https://github.com/Angelo-Palpalatoc/AutomaticFileName',
+  secRenamerRepo:
+    'https://github.com/Angelo-Palpalatoc/Automated-File-Renaming-System-Using-Optical-Character-Recognition-OCR-',
+  findMeWorkerLive: 'https://findmeworker.com',
+  digiLogLive: 'https://digi-log-ph.vercel.app',
+  docRenameLive: 'https://doc-rename-ai.vercel.app',
+  docRenameRepo: 'https://github.com/Angelo-Palpalatoc/doc-rename-ai',
 } as const;
 
 export function getEmailLinkProps(): {
@@ -39,12 +44,44 @@ export const fileEntries: FileEntry[] = [
   { id: 'skills', name: 'skills.ino', path: 'skills.ino' },
   { id: 'experience', name: 'experience.ino', path: 'experience.ino' },
   { id: 'contact', name: 'contact.ino', path: 'contact.ino' },
+  {
+    id: 'findmeworker',
+    name: 'findmeworker.ino',
+    path: 'projects/findmeworker.ino',
+    project: true,
+  },
+  { id: 'digilog', name: 'digilog.ino', path: 'projects/digilog.ino', project: true },
+  { id: 'docrename', name: 'doc_rename_ai.ino', path: 'projects/doc_rename_ai.ino', project: true },
   { id: 'lighthouse', name: 'lighthouse.ino', path: 'projects/lighthouse.ino', project: true },
   { id: 'autorename', name: 'sec_renamer.ino', path: 'projects/sec_renamer.ino', project: true },
   { id: 'portfolio', name: 'portfolio.ino', path: 'projects/portfolio.ino', project: true },
 ];
 
 export const featuredProjects: FeaturedProject[] = [
+  {
+    id: 'findmeworker',
+    file: 'findmeworker.ino',
+    name: 'FindMeWorker',
+    tag: 'LIVE PRODUCTION · MAP',
+    summary:
+      'Hyper-local skilled trades visual directory & map built with Next.js 15, TypeScript, Supabase/PostGIS, strict RLS, and Sharp WebP thumbnails.',
+  },
+  {
+    id: 'digilog',
+    file: 'digilog.ino',
+    name: 'DigiLog',
+    tag: 'OFFLINE-FIRST PWA',
+    summary:
+      'Warehouse gate digital logbook PWA with on-device PH ID OCR (Tesseract.js), EXIF-stripped rider photo proof, IndexedDB, and safe .xlsx export.',
+  },
+  {
+    id: 'docrename',
+    file: 'doc_rename_ai.ino',
+    name: 'DocRename AI',
+    tag: 'PYTHON · FASTAPI · AI',
+    summary:
+      'Hybrid Next.js + FastAPI document OCR and auto-renaming workspace using SHA-256 deduplication, PyMuPDF + RapidOCR, and LLM fallback.',
+  },
   {
     id: 'lighthouse',
     file: 'lighthouse.ino',
@@ -118,6 +155,33 @@ export const sectionInfo: Record<SectionId, SectionInfo> = {
       ['status', 'Available'],
     ],
   },
+  findmeworker: {
+    section: 'projects/findmeworker.ino',
+    tech: ['Next.js 15', 'TypeScript', 'Supabase', 'PostGIS', 'Leaflet', 'Sharp'],
+    meta: [
+      ['status', 'Live production'],
+      ['url', 'findmeworker.com'],
+      ['source', 'Private repo'],
+    ],
+  },
+  digilog: {
+    section: 'projects/digilog.ino',
+    tech: ['Next.js 15', 'TypeScript', 'IndexedDB', 'Tesseract.js', 'PWA', 'XLSX'],
+    meta: [
+      ['status', 'Live PWA'],
+      ['mode', '100% offline-first'],
+      ['source', 'Private repo'],
+    ],
+  },
+  docrename: {
+    section: 'projects/doc_rename_ai.ino',
+    tech: ['Next.js', 'FastAPI', 'Python', 'RapidOCR', 'PyMuPDF', 'LLM Fallback'],
+    meta: [
+      ['status', 'Live + Open Source'],
+      ['pipeline', 'Rules + LLM'],
+      ['stack', 'TS + Python'],
+    ],
+  },
   lighthouse: {
     section: 'projects/lighthouse.ino',
     tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'LLM / GenAI', 'RAG'],
@@ -153,21 +217,183 @@ export const sourceLineNumber: Record<SectionId, number> = {
   skills: 96,
   experience: 74,
   contact: 5,
+  findmeworker: 102,
+  digilog: 118,
+  docrename: 134,
   lighthouse: 148,
-  autorename: 112,
-  portfolio: 126,
+  autorename: 162,
+  portfolio: 176,
 };
 
 export const heroStack = [
   'React',
+  'Next.js',
   'TypeScript',
   'Python',
   'FastAPI',
-  'PostgreSQL',
+  'Node.js',
+  'PostgreSQL / PostGIS',
   'GenAI / RAG',
-  'Tailwind',
-  'Kotlin',
-  'ML Kit OCR',
+  'Docker',
+];
+
+export const findMeWorkerStack = [
+  'Next.js 15',
+  'React 19',
+  'TypeScript',
+  'Tailwind CSS',
+  'Supabase',
+  'PostgreSQL + PostGIS',
+  'Row-Level Security (RLS)',
+  'Leaflet',
+  'Sharp (WebP)',
+  'Zod',
+  'Vitest',
+];
+
+export const findMeWorkerMetrics: ProjectMetric[] = [
+  { value: 'Live', label: 'Production deployment at findmeworker.com' },
+  { value: 'PostGIS', label: 'Spatial nearby-worker RPC & coverage presets' },
+  { value: 'RLS', label: 'Least-privilege Postgres policies & server writes' },
+  { value: '320px', label: 'Sharp EXIF-stripped WebP thumbnail pipeline' },
+];
+
+export const findMeWorkerTradeoffs: ProjectTradeoff[] = [
+  {
+    title: 'Server-mediated writes & least-privilege RLS over direct client mutations',
+    text: 'Locking down direct Storage, report, and photo writes behind validated server routes and PostgreSQL RPCs (with atomic 20-photo caps and CHECK constraints) prevents abuse and protects worker privacy without sacrificing UX speed.',
+  },
+  {
+    title: 'Single-RTT spatial RPC with embedded thumbnails over N+1 photo queries',
+    text: 'Embedding top-3 320px WebP preview thumbnails directly in the PostGIS search_workers_nearby RPC keeps map and directory browsing fast on mobile data in the Philippines.',
+  },
+];
+
+export const findMeWorkerArchitecture: ArchitectureNode[] = [
+  {
+    label: 'Next.js 15 + React 19 + Leaflet UI',
+    detail: 'Trade filter, map view, and visual work-photo directory',
+    relation: 'calls validated route handlers',
+  },
+  {
+    label: 'Next.js Route Handlers + Zod + Sharp',
+    detail: 'Input validation, EXIF stripping, and 320px WebP thumbnails',
+    relation: 'writes via scoped RPCs',
+  },
+  {
+    label: 'Supabase Auth + PostgreSQL + PostGIS',
+    detail: 'RLS-enforced tables, privacy location offsets, and spatial RPCs',
+    relation: 'serves optimized media',
+  },
+  {
+    label: 'Supabase Storage (work-photos)',
+    detail: 'Public CDN image delivery with bucket listing disabled',
+  },
+];
+
+export const digiLogStack = [
+  'Next.js 15',
+  'React 19',
+  'TypeScript',
+  'Offline PWA',
+  'IndexedDB',
+  'Tesseract.js (On-Device OCR)',
+  'Canvas API',
+  'Zero-Dependency .xlsx Export',
+  'Vitest',
+];
+
+export const digiLogMetrics: ProjectMetric[] = [
+  { value: '100%', label: 'Offline-first browser & IndexedDB runtime' },
+  { value: '0 KB', label: 'ID photos persisted (RAM-only OCR)' },
+  { value: 'PH IDs', label: 'LTO License, PhilSys, UMID & Passport MRZ' },
+  { value: '.xlsx', label: 'Sanitized daily Excel export & roster import' },
+];
+
+export const digiLogTradeoffs: ProjectTradeoff[] = [
+  {
+    title: 'RAM-only ID OCR & auto-expiring rider photos for PH DPA (RA 10173)',
+    text: 'Processing rear-camera ID scans strictly in memory and stripping EXIF/GPS metadata from auto-expiring rider verification photos (3–30 day retention) keeps warehouse gates compliant and fast without cloud dependencies.',
+  },
+  {
+    title: 'Zero-dependency .xlsx exporter with formula-injection sanitization',
+    text: 'Generating daily gate spreadsheets locally with cell sanitization avoids heavy third-party spreadsheet bundles and blocks CSV/Excel formula-injection payloads on supervisor exports.',
+  },
+];
+
+export const digiLogArchitecture: ArchitectureNode[] = [
+  {
+    label: 'Guard Gate UI (Next.js PWA)',
+    detail: 'Rear-camera ID scan, returning-rider autofill, and repeat-entry guard',
+    relation: 'runs local OCR in browser',
+  },
+  {
+    label: 'Tesseract.js + Optical Diagnostics',
+    detail: 'On-device PH ID text extraction with blur/glare feedback',
+    relation: 'captures resized rider proof',
+  },
+  {
+    label: 'Canvas Pipeline + IndexedDB Store',
+    detail: 'EXIF-stripped photos, auto-purge retention, and QuotaExceeded fallback',
+    relation: 'exports supervisor reports',
+  },
+  {
+    label: 'Supervisor Mode + Safe .xlsx Engine',
+    detail: 'PIN-protected log preview, sorting, roster import, and Excel download',
+  },
+];
+
+export const docRenameStack = [
+  'Next.js',
+  'TypeScript',
+  'Tailwind CSS',
+  'Python 3.12',
+  'FastAPI',
+  'Pydantic v2',
+  'PyMuPDF',
+  'RapidOCR (ONNX)',
+  'Structured LLM Fallback',
+  'PyTest',
+];
+
+export const docRenameMetrics: ProjectMetric[] = [
+  { value: 'SHA-256', label: 'Content hashing for instant duplicate detection' },
+  { value: 'Hybrid', label: 'Deterministic rules first, LLM fallback on ambiguity' },
+  { value: 'ONNX', label: 'Local RapidOCR + PyMuPDF with zero OS binaries' },
+  { value: 'ZIP', label: 'Source-preserving batch export with collision numbering' },
+];
+
+export const docRenameTradeoffs: ProjectTradeoff[] = [
+  {
+    title: 'Deterministic rules & bounded OSA matching before LLM calls',
+    text: 'Resolving high-confidence corporate documents with local PyMuPDF/RapidOCR and deterministic clause rules keeps latency and token cost near zero, invoking Gemini/OpenAI/Ollama only on low-confidence edge cases.',
+  },
+  {
+    title: 'Typed httpx + Pydantic v2 validation over heavy agent frameworks',
+    text: 'Validating optional LLM structured outputs directly with Pydantic v2 keeps the FastAPI backend predictable, easy to benchmark, and fully functional in 100% local offline mode without an API key.',
+  },
+];
+
+export const docRenameArchitecture: ArchitectureNode[] = [
+  {
+    label: 'Next.js + TypeScript Workspace',
+    detail: 'Multipart batch upload, confidence review, and rename controls',
+    relation: 'sends documents via REST',
+  },
+  {
+    label: 'FastAPI (Python 3.12) + SHA-256',
+    detail: 'Deduplication, PyMuPDF text extraction, and RapidOCR ONNX',
+    relation: 'matches rules & registry',
+  },
+  {
+    label: 'Deterministic Parser + Optional LLM Fallback',
+    detail: 'Bounded OSA company matching + Pydantic-validated Gemini/OpenAI/Ollama',
+    relation: 'packages verified bytes',
+  },
+  {
+    label: 'Source-Preserving ZIP Exporter',
+    detail: 'Cross-platform filename sanitization and deterministic collision numbering',
+  },
 ];
 
 export const lighthouseStack = [
@@ -333,39 +559,59 @@ export const roomPortfolioArchitecture: ArchitectureNode[] = [
 export const productionSkills: SkillGroup[] = [
   {
     label: 'LANGUAGES',
-    items: ['HTML5', 'CSS3', 'JavaScript (ES6+)', 'TypeScript', 'Python', 'Kotlin'],
+    items: ['TypeScript', 'JavaScript (ES6+)', 'Python', 'SQL', 'HTML5', 'CSS3', 'Kotlin'],
   },
   {
     label: 'FRONTEND',
-    items: ['React', 'Redux', 'Jotai', 'Tailwind CSS', 'Compose Multiplatform'],
-  },
-  { label: 'BACKEND', items: ['FastAPI', 'REST API design', 'Server-Sent Events'] },
-  { label: 'DATA', items: ['PostgreSQL', 'Relational data modeling'] },
-  {
-    label: 'AI / DOCUMENTS',
-    items: ['AI document-extraction integration', 'Streaming chat', 'ML Kit OCR'],
+    items: ['React', 'Next.js', 'Redux Toolkit', 'Jotai', 'Tailwind CSS', 'PWA / IndexedDB'],
   },
   {
-    label: 'TOOLS',
-    items: ['Git', 'GitHub', 'Bitbucket', 'NPM', 'Vite', 'Vitest', 'VS Code', 'Figma', 'Jira'],
+    label: 'BACKEND & APIS',
+    items: ['FastAPI', 'Node.js', 'REST APIs', 'Server-Sent Events (SSE)', 'Pydantic v2', 'Zod'],
+  },
+  {
+    label: 'DATA & SECURITY',
+    items: ['PostgreSQL', 'PostGIS', 'Supabase (RLS)', 'Relational data modeling'],
+  },
+  {
+    label: 'AI / OCR',
+    items: [
+      'LLM / RAG workflows',
+      'RapidOCR (ONNX)',
+      'Tesseract.js',
+      'ML Kit OCR',
+      'Streaming chat',
+    ],
+  },
+  {
+    label: 'QA & DEVOPS',
+    items: ['Playwright', 'Vitest', 'PyTest', 'Docker', 'Git / GitHub Actions', 'Vercel'],
   },
   {
     label: 'PERFORMANCE',
-    items: ['Code splitting', 'Lazy loading', 'Asset and page-load optimization'],
+    items: ['Code splitting', 'Lazy loading', 'WebP / Sharp pipelines', 'Offline-first caching'],
   },
 ];
 
-export const workingKnowledge = ['Node.js', 'Docker', 'LLM integration', 'RAG', 'Embeddings'];
+export const workingKnowledge = [
+  'Django',
+  'Flask',
+  'Express',
+  'Kubernetes',
+  'Embeddings',
+  'Compose Multiplatform',
+];
 
 export const experienceEntries: ExperienceEntry[] = [
   {
     role: 'Independent Software Engineer',
-    company: 'Personal & Portfolio Projects',
+    company: 'Personal & Production Projects',
     dates: 'August 2026 – Present',
     bullets: [
-      'Engineered Sec Renamer, an offline-first Kotlin & Compose Multiplatform Android app using on-device ML Kit OCR, SEC filename rules, and 17 automated test suites',
-      'Designed and built this interactive 3D Room Portfolio in React, TypeScript, Tailwind CSS, Vite, and Vitest with calibrated CSS projective monitor mapping',
-      'Deepened backend and AI-systems fluency across multi-service FastAPI pipelines, PostgreSQL provenance modeling, and retrieval-grounded workflows',
+      'Shipped FindMeWorker (findmeworker.com), a live hyper-local skilled trades map directory built with Next.js 15, TypeScript, Supabase/PostGIS, strict RLS security policies, Leaflet, and a Sharp WebP thumbnail pipeline',
+      'Built DigiLog (digi-log-ph.vercel.app), a 100% offline-first warehouse gate logbook PWA with on-device Tesseract.js PH ID OCR, EXIF-stripped auto-expiring rider photos, IndexedDB, and sanitized .xlsx export',
+      'Engineered DocRename AI (doc-rename-ai.vercel.app), a hybrid Next.js + FastAPI (Python) OCR and auto-renaming workspace using SHA-256 deduplication, PyMuPDF + RapidOCR, deterministic rules, and optional structured LLM fallback',
+      'Built Sec Renamer (Kotlin & Compose Multiplatform offline Android OCR app) and this interactive 3D Room Portfolio with calibrated CSS projective monitor mapping',
     ],
   },
   {
@@ -421,20 +667,20 @@ export const honorsAndCertifications = [
 
 export const aboutProjects = [
   {
-    title: 'FIRST PROFESSIONAL WORK',
-    text: 'At Hooli Software, I translated Figma designs into responsive React interfaces, resolved component-overlap issues, and learned to turn a design system into working code.',
+    title: 'FINDMEWORKER',
+    text: 'A live hyper-local skilled trades visual directory and map (findmeworker.com) built with Next.js 15, TypeScript, Supabase/PostGIS, strict RLS security policies, and a Sharp WebP thumbnail pipeline.',
+  },
+  {
+    title: 'DIGILOG',
+    text: 'An offline-first warehouse gate digital logbook PWA (digi-log-ph.vercel.app) featuring RAM-only PH ID OCR via Tesseract.js, EXIF-stripped rider photo proof, IndexedDB storage, and safe .xlsx export.',
+  },
+  {
+    title: 'DOCRENAME AI',
+    text: 'A hybrid Next.js + FastAPI document OCR and intelligent auto-renaming workspace combining SHA-256 deduplication, PyMuPDF + RapidOCR, deterministic rules, and optional structured LLM fallback.',
   },
   {
     title: 'LIGHTHOUSE',
     text: 'I owned frontend delivery across 10+ views, contributed to FastAPI and PostgreSQL layers, and built workflows for a Generative AI LLM assistant using RAG grounded in uploaded claim documents to prevent hallucinations.',
-  },
-  {
-    title: 'SEC RENAMER',
-    text: "An offline-first document-renaming app inspired by a financial institution's digitization needs. It keeps sensitive files on-device while making single and batch workflows simple to use.",
-  },
-  {
-    title: 'ROOM PORTFOLIO',
-    text: 'An interactive room-to-monitor experience built with React, TypeScript, and Tailwind CSS. It taught me cursor-driven camera movement, perspective alignment, responsive interaction, and smooth transitions.',
   },
 ];
 
