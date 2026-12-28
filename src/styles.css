@@ -1618,3 +1618,35 @@ button {
     transition: none;
   }
 }
+
+.room-shortcuts {
+  pointer-events: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: min(440px, 86vw);
+}
+.room-shortcuts a {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #ffffff59;
+  background: #10191ced;
+  color: #fff;
+  font: 600 13px/1.35 system-ui;
+  text-decoration: none;
+  text-shadow: none;
+}
+.room-shortcuts a:hover,
+.room-shortcuts a:focus-visible {
+  background: #c4f1df;
+  color: #152b26;
+}
+@media (max-width: 540px) {
+  .room-shortcuts {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .room-shortcuts a {
+    text-align: center;
+  }
+}

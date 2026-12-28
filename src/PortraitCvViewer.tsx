@@ -1,5 +1,10 @@
 import type { ReactNode, RefObject } from 'react';
-import { getEmailLinkProps, portfolioLinks } from './portfolio/portfolio.data';
+import {
+  getEmailLinkProps,
+  portfolioLinks,
+  featuredProjects,
+  experienceEntries,
+} from './portfolio/portfolio.data';
 
 type PortraitCvViewerProps = {
   cvUrl: string;
@@ -90,14 +95,10 @@ export default function PortraitCvViewer({
           <section className="cv-doc-section">
             <h2>Summary</h2>
             <p>
-              Full-Stack &amp; Front-End Software Engineer with hands-on experience building
-              responsive, production-ready web and mobile applications using React, TypeScript,
-              JavaScript, Tailwind CSS, Python, and FastAPI. Proven track record of owning front-end
-              implementation—including real-time chat and document-processing platforms—while
-              supporting API and PostgreSQL integrations and leveraging AI-assisted workflows to
-              accelerate delivery. Skilled in component-driven architecture, performance
-              optimization, and cross-browser compatibility within Agile/Scrum environments using
-              Jira, Git, and Bitbucket.
+              Full-stack software engineer with one year of remote experience building real-time
+              chat and insurance claims tools for a US team. I build React and TypeScript
+              interfaces, integrate Python and FastAPI services, and test document workflows from
+              upload to review.
             </p>
           </section>
 
@@ -125,7 +126,12 @@ export default function PortraitCvViewer({
             <div className="cv-doc-entry">
               <div className="cv-doc-row">
                 <span className="cv-doc-org">ALLY PUBLIC ADJUSTING</span>
-                <span className="cv-doc-date">January – August 2026</span>
+                <span className="cv-doc-date">
+                  {
+                    experienceEntries.find((entry) => entry.company.startsWith('Ally Public'))
+                      ?.dates
+                  }
+                </span>
               </div>
               <div className="cv-doc-role">Software Engineering (Freelance)</div>
               <ul>
@@ -191,78 +197,16 @@ export default function PortraitCvViewer({
           </section>
 
           <section className="cv-doc-section">
-            <h2>Key Projects</h2>
-            <div className="cv-doc-entry">
-              <div className="cv-doc-row">
-                <span className="cv-doc-org">INTERACTIVE 3D ROOM PORTFOLIO (Web App)</span>
-                <span className="cv-doc-date">November 2026</span>
+            <h2>Selected projects</h2>
+            {featuredProjects.slice(0, 3).map((project) => (
+              <div className="cv-doc-entry" key={project.id}>
+                <div className="cv-doc-row">
+                  <span className="cv-doc-org">{project.name}</span>
+                  <span className="cv-doc-date">2026</span>
+                </div>
+                <p>{project.summary}</p>
               </div>
-              <div className="cv-doc-role">Solo Developer</div>
-              <ul>
-                <li>
-                  Designed and engineered an interactive room-to-monitor portfolio using React,
-                  TypeScript, Tailwind CSS, Vite, and projective CSS transforms with cursor-driven
-                  camera transitions.
-                </li>
-                <li>
-                  Implemented multi-input navigation supporting hover, touch, optional phone
-                  orientation controls, keyboard shortcuts, and reduced-motion accessibility.
-                </li>
-                <li>
-                  Built a simulated Windows desktop, interactive Arduino-inspired IDE showcase,
-                  embedded mobile app demo, and Vitest-verified state management.
-                </li>
-              </ul>
-            </div>
-
-            <div className="cv-doc-entry">
-              <div className="cv-doc-row">
-                <span className="cv-doc-org">SEC RENAMER (Mobile App)</span>
-                <span className="cv-doc-date">October 2026</span>
-              </div>
-              <div className="cv-doc-role">Solo Developer</div>
-              <ul>
-                <li>
-                  Engineered an offline-first Android application with Kotlin &amp; Compose
-                  Multiplatform to organize and rename sensitive SEC corporate documents locally
-                  with privacy by design.
-                </li>
-                <li>
-                  Integrated on-device ML Kit OCR, company-list matching, and SEC filename rules
-                  across single-file and batch workflows, exporting non-destructive verified copies
-                  without cloud dependencies.
-                </li>
-                <li>
-                  Verified extraction and export logic with 17 automated test suites and 30
-                  synthetic document fixtures covering duplicate handling and edge cases.
-                </li>
-              </ul>
-            </div>
-
-            <div className="cv-doc-entry">
-              <div className="cv-doc-row">
-                <span className="cv-doc-org">LIGHTHOUSE (Web App)</span>
-                <span className="cv-doc-date">January – August 2026</span>
-              </div>
-              <div className="cv-doc-role">Full-Stack &amp; AI Workflow Engineer</div>
-              <ul>
-                <li>
-                  Contributed 156 commits to a Generative AI insurance claims workspace powered by
-                  an LLM assistant and RAG (Retrieval-Augmented Generation) to deliver accurate,
-                  source-grounded outputs tied directly to uploaded documents while minimizing
-                  hallucinations.
-                </li>
-                <li>
-                  Owned responsive claim workspace UI, real-time streaming chat feedback, explicit
-                  document processing states, and ZIP archive handling while collaborating across
-                  FastAPI endpoints and PostgreSQL models.
-                </li>
-                <li>
-                  Worked within an 8-service architecture distinguishing machine-extracted
-                  suggestions from verified claim facts for reliable, evidence-driven workflows.
-                </li>
-              </ul>
-            </div>
+            ))}
           </section>
 
           <section className="cv-doc-section">

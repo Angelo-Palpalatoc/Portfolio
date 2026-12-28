@@ -1,6 +1,7 @@
 import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent } from 'react';
 import { lazy, Suspense } from 'react';
+import { portfolioLinks } from './portfolio/portfolio.data';
 import roomImage from './assets/room.webp';
 import monitorBackground from './assets/desktop-background.webp';
 import { monitorProjection } from './monitorProjection';
@@ -1481,13 +1482,30 @@ export default function App() {
         <span className="caption-kicker">
           <span className="caption-line" /> ANGELO PALPALATOC · FULL-STACK &amp; AI ENGINEER
         </span>
-        <h1 className="caption-title">Come on in. My work is on screen.</h1>
+        <h1 className="caption-title">I build tools for document-heavy work.</h1>
         <span className="caption-stack">
           React · TypeScript · Python · FastAPI · PostgreSQL · LLM &amp; RAG
         </span>
-        <span className="caption-hint">
-          Approach the desk to inspect the monitors — portfolio on the right, CV on the left.
-        </span>
+        <span className="caption-hint">Explore the desk or open a project directly.</span>
+        <nav
+          className="room-shortcuts"
+          aria-label="Projects and résumé"
+          onPointerDown={(e) => e.stopPropagation()}
+          onPointerMove={(e) => e.stopPropagation()}
+        >
+          <a href={portfolioLinks.docRenameLive} target="_blank" rel="noreferrer">
+            DocRename AI
+          </a>
+          <a href={portfolioLinks.findMeWorkerLive} target="_blank" rel="noreferrer">
+            FindMeWorker
+          </a>
+          <a href={cvUrl} download>
+            Download CV
+          </a>
+          <a href={portfolioLinks.github} target="_blank" rel="noreferrer">
+            GitHub
+          </a>
+        </nav>
       </section>
 
       {roomAsset.state !== 'ready' && (

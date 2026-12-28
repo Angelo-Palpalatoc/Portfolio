@@ -59,12 +59,20 @@ export const fileEntries: FileEntry[] = [
 
 export const featuredProjects: FeaturedProject[] = [
   {
+    id: 'docrename',
+    file: 'doc_rename_ai.ino',
+    name: 'DocRename AI',
+    tag: 'PYTHON · FASTAPI · AI',
+    summary:
+      'Review suggested filenames for scanned documents, catch duplicates and export a batch. Built with Next.js, FastAPI, OCR and optional AI assistance.',
+  },
+  {
     id: 'findmeworker',
     file: 'findmeworker.ino',
     name: 'FindMeWorker',
     tag: 'LIVE PRODUCTION · MAP',
     summary:
-      'Hyper-local skilled trades visual directory & map built with Next.js 15, TypeScript, Supabase/PostGIS, strict RLS, and Sharp WebP thumbnails.',
+      'Compare nearby tradespeople by work samples, rates and distance. PostGIS powers search while the map keeps home addresses private.',
   },
   {
     id: 'digilog',
@@ -73,14 +81,6 @@ export const featuredProjects: FeaturedProject[] = [
     tag: 'OFFLINE-FIRST PWA',
     summary:
       'Warehouse gate digital logbook PWA with on-device PH ID OCR (Tesseract.js), EXIF-stripped rider photo proof, IndexedDB, and safe .xlsx export.',
-  },
-  {
-    id: 'docrename',
-    file: 'doc_rename_ai.ino',
-    name: 'DocRename AI',
-    tag: 'PYTHON · FASTAPI · AI',
-    summary:
-      'Hybrid Next.js + FastAPI document OCR and auto-renaming workspace using SHA-256 deduplication, PyMuPDF + RapidOCR, and LLM fallback.',
   },
   {
     id: 'lighthouse',
@@ -617,7 +617,7 @@ export const experienceEntries: ExperienceEntry[] = [
   {
     role: 'Software Engineer (Freelance)',
     company: 'Ally Public Adjusting (US-Based)',
-    dates: 'January – August 2026',
+    dates: 'October 2025 – October 2026',
     bullets: [
       'Owned frontend implementation across 10+ workspace views, 19 custom data hooks, and Jotai global state for a real-time chat and insurance claims document platform (156 commits)',
       'Delivered multi-claim switching, multi-channel file and ZIP archive uploads, 30-day soft-delete recovery, per-claim Action Plans, and an editable Letter Builder auto-filled from extracted claim data',
