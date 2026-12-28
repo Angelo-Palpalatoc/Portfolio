@@ -139,18 +139,18 @@ export function DocRenameProject({ onOpen }: { onOpen?: (id: SectionId) => void 
         file="doc_rename_ai.ino"
         name="DocRename AI"
         category="PERSONAL PROJECT · OPEN SOURCE"
-        description="Hybrid Next.js (TypeScript) + FastAPI (Python) document OCR and intelligent auto-renaming workspace demonstrating a deterministic-first, structured LLM-fallback extraction pipeline."
+        description="Turn a folder of scanned documents into searchable filenames. Review names and save copies without changing the originals."
       />
       <MetricStrip items={docRenameMetrics} label="PIPELINE HIGHLIGHTS" />
       <PairCards
         items={[
           {
-            title: 'DETERMINISTIC-FIRST EXTRACTION',
-            text: 'Hashes uploads with SHA-256 to catch duplicates immediately, extracts digital/scanned text locally with PyMuPDF + RapidOCR (ONNX), and matches company registries via bounded Optimal String Alignment rules.',
+            title: 'LOCAL EXTRACTION',
+            text: 'PDF.js reads text directly. For image scans, PP-OCRv4 runs inside the browser using WebGPU or WebAssembly.',
           },
           {
-            title: 'STRUCTURED LLM FALLBACK',
-            text: 'Only ambiguous or low-confidence documents trigger optional Gemini, OpenAI, or local Ollama fallback via typed httpx + Pydantic v2 validation — exporting original unmodified file bytes in a sanitized ZIP archive.',
+            title: 'OPTIONAL AI ASSISTANCE',
+            text: 'Naming rules work with AI off. When configured and enabled, the fallback can send a text excerpt for help with uncertain matches.',
           },
         ]}
       />
@@ -159,8 +159,8 @@ export function DocRenameProject({ onOpen }: { onOpen?: (id: SectionId) => void 
       <div className="mb-7 border border-arduino-border bg-arduino-panel p-6">
         <Eyebrow>LIVE WORKSPACE &amp; SOURCE</Eyebrow>
         <p className="mb-[18px] max-w-[760px] text-pretty text-[15.5px] leading-[1.7]">
-          Try the live web workspace or inspect the full Next.js + FastAPI codebase, PyTest test
-          suite, and evaluation benchmark script on GitHub.
+          Try a fictional certificate or inspect the Next.js source, Vitest tests and evaluation
+          scripts on GitHub.
         </p>
         <div className="flex flex-wrap gap-3">
           <a

@@ -62,9 +62,9 @@ export const featuredProjects: FeaturedProject[] = [
     id: 'docrename',
     file: 'doc_rename_ai.ino',
     name: 'DocRename AI',
-    tag: 'PYTHON · FASTAPI · AI',
+    tag: 'IN-BROWSER OCR',
     summary:
-      'Review suggested filenames for scanned documents, catch duplicates and export a batch. Built with Next.js, FastAPI, OCR and optional AI assistance.',
+      'Review suggested filenames for scanned documents, catch duplicates and export a batch. Built with Next.js, local OCR and optional AI assistance.',
   },
   {
     id: 'findmeworker',
@@ -175,11 +175,11 @@ export const sectionInfo: Record<SectionId, SectionInfo> = {
   },
   docrename: {
     section: 'projects/doc_rename_ai.ino',
-    tech: ['Next.js', 'FastAPI', 'Python', 'RapidOCR', 'PyMuPDF', 'LLM Fallback'],
+    tech: ['Next.js', 'TypeScript', 'PDF.js', 'ONNX Runtime Web', 'LLM Fallback'],
     meta: [
       ['status', 'Live + Open Source'],
       ['pipeline', 'Rules + LLM'],
-      ['stack', 'TS + Python'],
+      ['stack', 'TypeScript + ONNX'],
     ],
   },
   lighthouse: {
@@ -346,54 +346,44 @@ export const digiLogArchitecture: ArchitectureNode[] = [
 export const docRenameStack = [
   'Next.js',
   'TypeScript',
-  'Tailwind CSS',
-  'Python 3.12',
-  'FastAPI',
-  'Pydantic v2',
-  'PyMuPDF',
-  'RapidOCR (ONNX)',
-  'Structured LLM Fallback',
-  'PyTest',
+  'PDF.js',
+  'ONNX Runtime Web',
+  'PP-OCRv4',
+  'Vitest',
 ];
-
 export const docRenameMetrics: ProjectMetric[] = [
-  { value: 'SHA-256', label: 'Content hashing for instant duplicate detection' },
-  { value: 'Hybrid', label: 'Deterministic rules first, LLM fallback on ambiguity' },
-  { value: 'ONNX', label: 'Local RapidOCR + PyMuPDF with zero OS binaries' },
-  { value: 'ZIP', label: 'Source-preserving batch export with collision numbering' },
+  { value: 'SHA-256', label: 'Detect duplicate files before processing' },
+  { value: 'PDF.js', label: 'Read embedded text where available' },
+  { value: 'ONNX', label: 'Recognize scanned text in the browser' },
+  { value: 'ZIP', label: 'Save renamed copies together' },
 ];
-
 export const docRenameTradeoffs: ProjectTradeoff[] = [
   {
-    title: 'Deterministic rules & bounded OSA matching before LLM calls',
-    text: 'Resolving high-confidence corporate documents with local PyMuPDF/RapidOCR and deterministic clause rules keeps latency and token cost near zero, invoking Gemini/OpenAI/Ollama only on low-confidence edge cases.',
+    title: 'Read text before running OCR',
+    text: 'A digital PDF often contains text already. Reading that layer avoids running a vision model when the browser can extract the name directly.',
   },
   {
-    title: 'Typed httpx + Pydantic v2 validation over heavy agent frameworks',
-    text: 'Validating optional LLM structured outputs directly with Pydantic v2 keeps the FastAPI backend predictable, easy to benchmark, and fully functional in 100% local offline mode without an API key.',
+    title: 'Keep uncertain names editable',
+    text: 'A wrong company name can make a document difficult to find. The review screen shows the proposed name and lets the user correct it before export.',
   },
 ];
-
 export const docRenameArchitecture: ArchitectureNode[] = [
   {
-    label: 'Next.js + TypeScript Workspace',
-    detail: 'Multipart batch upload, confidence review, and rename controls',
-    relation: 'sends documents via REST',
+    label: 'Next.js workspace',
+    detail: 'Open a document or batch',
+    relation: 'reads files locally',
   },
   {
-    label: 'FastAPI (Python 3.12) + SHA-256',
-    detail: 'Deduplication, PyMuPDF text extraction, and RapidOCR ONNX',
-    relation: 'matches rules & registry',
+    label: 'PDF.js and PP-OCRv4',
+    detail: 'Read text or recognize an image with ONNX Runtime Web',
+    relation: 'matches names',
   },
   {
-    label: 'Deterministic Parser + Optional LLM Fallback',
-    detail: 'Bounded OSA company matching + Pydantic-validated Gemini/OpenAI/Ollama',
-    relation: 'packages verified bytes',
+    label: 'Naming rules',
+    detail: 'Check the company registry and flag uncertain results',
+    relation: 'asks for review',
   },
-  {
-    label: 'Source-Preserving ZIP Exporter',
-    detail: 'Cross-platform filename sanitization and deterministic collision numbering',
-  },
+  { label: 'Export', detail: 'Save a renamed copy or a ZIP without changing the source' },
 ];
 
 export const lighthouseStack = [
@@ -610,7 +600,7 @@ export const experienceEntries: ExperienceEntry[] = [
     bullets: [
       'Shipped FindMeWorker (findmeworker.com), a live hyper-local skilled trades map directory built with Next.js 15, TypeScript, Supabase/PostGIS, strict RLS security policies, Leaflet, and a Sharp WebP thumbnail pipeline',
       'Built DigiLog (digi-log-ph.vercel.app), a 100% offline-first warehouse gate logbook PWA with on-device Tesseract.js PH ID OCR, EXIF-stripped auto-expiring rider photos, IndexedDB, and sanitized .xlsx export',
-      'Engineered DocRename AI (doc-rename-ai.vercel.app), a hybrid Next.js + FastAPI (Python) OCR and auto-renaming workspace using SHA-256 deduplication, PyMuPDF + RapidOCR, deterministic rules, and optional structured LLM fallback',
+      'Engineered DocRename AI (doc-rename-ai.vercel.app), a browser-based Next.js OCR and auto-renaming workspace using SHA-256 deduplication, PDF.js + ONNX Runtime Web, deterministic rules, and optional structured LLM fallback',
       'Built Sec Renamer (Kotlin & Compose Multiplatform offline Android OCR app) and this interactive 3D Room Portfolio with calibrated CSS projective monitor mapping',
     ],
   },
@@ -676,7 +666,7 @@ export const aboutProjects = [
   },
   {
     title: 'DOCRENAME AI',
-    text: 'A hybrid Next.js + FastAPI document OCR and intelligent auto-renaming workspace combining SHA-256 deduplication, PyMuPDF + RapidOCR, deterministic rules, and optional structured LLM fallback.',
+    text: 'A browser-based Next.js document OCR and intelligent auto-renaming workspace combining SHA-256 deduplication, PDF.js + ONNX Runtime Web, deterministic rules, and optional structured LLM fallback.',
   },
   {
     title: 'LIGHTHOUSE',
